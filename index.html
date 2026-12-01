@@ -27,6 +27,7 @@
       --accent: #c9a227;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
       background: var(--darker);
@@ -35,11 +36,11 @@
     }
     .brand-lockup {
       display: flex;
-      width: min(360px, calc(100vw - 70px));
+      width: min(300px, calc(100vw - 56px));
       aspect-ratio: 1 / 1;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 28px;
+      margin: 0 auto 24px;
       padding: 0;
       background: #050505;
       border: 1px solid #d4af37;
@@ -75,6 +76,7 @@
       max-width: 1000px;
       margin: 0 auto;
       width: 100%;
+      min-width: 0;
       display: grid;
       grid-template-columns: 1fr;
       gap: 24px;
@@ -82,10 +84,12 @@
     }
     .hero-text h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-size: clamp(2rem, 5vw, 3.8rem);
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.08;
       margin-bottom: 10px;
+      max-width: 100%;
+      overflow-wrap: break-word;
       color: #fff;
     }
     .hero-text h1 span {
@@ -331,9 +335,14 @@
     }
     @media (max-width: 900px) {
       .hero-content { grid-template-columns: 1fr; gap: 18px; }
-      .brand-lockup { width: min(440px, calc(100vw - 70px)); margin-bottom: 24px; }
-      .hero { min-height: auto; padding: 34px 18px 42px; }
-      .hero-text h1 { font-size: clamp(2.35rem, 8vw, 3.2rem); line-height: 1.08; }
+      .brand-lockup { width: min(260px, calc(100vw - 56px)); margin-bottom: 22px; border-radius: 20px; }
+      .hero { min-height: auto; padding: 28px 16px 36px; }
+      .hero-content { gap: 16px; }
+      .hero-text { min-width: 0; width: 100%; }
+      .hero-text h1 { font-size: clamp(1.85rem, 7.2vw, 2.7rem); line-height: 1.08; letter-spacing: -0.02em; }
+      .hero-text p { font-size: 1rem !important; overflow-wrap: break-word; }
+      .price-box .price { font-size: clamp(2.2rem, 10vw, 2.7rem); }
+      .price-box .price small { font-size: 1.3rem; }
       .badge { font-size: 0.95rem; padding: 8px 18px; }
       .price-box { padding: 22px 18px; margin: 20px 0; }
       .price-box .price { font-size: 2.7rem; }
