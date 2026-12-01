@@ -33,23 +33,28 @@
       color: var(--text);
       line-height: 1.6;
     }
-    .brand-header {
-      background: #080808;
-      min-height: 180px;
+    .brand-lockup {
       display: flex;
+      width: min(440px, calc(100vw - 70px));
+      aspect-ratio: 1 / 1;
       align-items: center;
       justify-content: center;
-      padding: 8px 16px;
-      border-bottom: 1px solid rgba(212,175,55,0.5);
+      margin: 0 auto 28px;
+      padding: 0;
+      background: #050505;
+      border: 1px solid rgba(212,175,55,0.14);
+      box-shadow: 0 12px 34px rgba(0,0,0,0.3);
+      text-decoration: none;
     }
-    .brand-lockup { display: flex; align-items: center; justify-content: center; text-decoration: none; }
     .brand-logo {
       display: block;
-      width: min(180px, 46vw);
-      height: auto;
-      max-height: 180px;
+      width: 100%;
+      height: 100%;
+      max-height: none;
       object-fit: contain;
-      background: #080808;
+      background: #050505;
+      filter: none;
+      mix-blend-mode: normal;
     }
     .hero {
       position: relative;
@@ -62,8 +67,6 @@
       padding: 48px 20px;
     }
     .hero-content { position: relative; z-index: 1; }
-    .brand-lockup { display: flex; width: 100%; align-items: center; justify-content: center; margin-bottom: 24px; text-decoration: none; }
-    .brand-logo { display: block; width: min(205px, 52vw); height: auto; max-height: 205px; object-fit: contain; mix-blend-mode: normal; filter: url(#nr-logo-bg-removal) drop-shadow(0 6px 18px rgba(0,0,0,0.16)); }
     .hero-content {
       max-width: 1000px;
       margin: 0 auto;
@@ -323,9 +326,8 @@
       border-top: 1px solid #222;
     }
     @media (max-width: 900px) {
-      .brand-header { min-height: 150px; padding: 6px 12px; }
-      .brand-logo { width: min(145px, 42vw); max-height: 145px; }
       .hero-content { grid-template-columns: 1fr; gap: 18px; }
+      .brand-lockup { width: min(440px, calc(100vw - 70px)); margin-bottom: 24px; }
       .hero { min-height: auto; padding: 34px 18px 42px; }
       .hero-text h1 { font-size: clamp(2.35rem, 8vw, 3.2rem); line-height: 1.08; }
       .badge { font-size: 0.95rem; padding: 8px 18px; }
@@ -354,13 +356,11 @@
   </script>
 </head>
 <body>
-  <header class="brand-header">
-    <a class="brand-lockup" href="/" aria-label="NR Planejados - página inicial">
-      <img class="brand-logo" src="assets/nr-planejados-logo.webp" alt="Logo NR Planejados" width="320" height="320" fetchpriority="high">
-    </a>
-  </header>
   <section class="hero">
     <div class="hero-content">
+      <a class="brand-lockup" href="/" aria-label="NR Planejados - página inicial">
+        <img class="brand-logo" src="assets/nr-planejados-logo.webp" alt="Logo NR Planejados" width="320" height="320" fetchpriority="high">
+      </a>
       <div class="hero-text">
         <div class="badge">Projeto Visual 3D</div>
         <h1>Seu móvel planejado começa com um <span>projeto bem feito</span></h1>
