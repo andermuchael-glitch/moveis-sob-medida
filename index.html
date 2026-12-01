@@ -33,28 +33,33 @@
       color: var(--text);
       line-height: 1.6;
     }
-    .hero {
-      position: relative;
-      isolation: isolate;
-      min-height: 100vh;
+    .brand-header {
+      background: #080808;
+      min-height: 180px;
       display: flex;
       align-items: center;
-      background: linear-gradient(90deg, rgba(15,15,15,0.85) 0%, rgba(15,15,15,0.4) 50%, rgba(15,15,15,0.2) 100%) center/cover no-repeat,
+      justify-content: center;
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(212,175,55,0.5);
+    }
+    .brand-lockup { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    .brand-logo {
+      display: block;
+      width: min(180px, 46vw);
+      height: auto;
+      max-height: 180px;
+      object-fit: contain;
+      background: #080808;
+    }
+    .hero {
+      position: relative;
+      min-height: auto;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(90deg, rgba(15,15,15,0.78) 0%, rgba(15,15,15,0.52) 55%, rgba(15,15,15,0.35) 100%),
                   url('https://images.unsplash.com/photo-1556912173-3bb406ef7e77?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat,
                   url('assets/ambiente-moveis.svg') center/cover no-repeat;
-      padding: 40px 20px;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 440px;
-      background: #080808;
-      border-bottom: 1px solid rgba(212,175,55,0.42);
-      box-shadow: 0 14px 32px rgba(0,0,0,0.22);
+      padding: 48px 20px;
     }
     .hero-content { position: relative; z-index: 1; }
     .brand-lockup { display: flex; width: 100%; align-items: center; justify-content: center; margin-bottom: 24px; text-decoration: none; }
@@ -65,7 +70,7 @@
       width: 100%;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 60px;
+      gap: 24px;
       align-items: center;
     }
     .hero-text h1 {
@@ -318,11 +323,16 @@
       border-top: 1px solid #222;
     }
     @media (max-width: 900px) {
-      .hero-content { grid-template-columns: 1fr; gap: 40px; }
-      .hero { min-height: auto; padding-top: 58px; }
-      .hero::before { height: 455px; }
-      .brand-logo { width: min(190px, 50vw); max-height: 190px; }
-      .price-box .price { font-size: 3rem; }
+      .brand-header { min-height: 150px; padding: 6px 12px; }
+      .brand-logo { width: min(145px, 42vw); max-height: 145px; }
+      .hero-content { grid-template-columns: 1fr; gap: 18px; }
+      .hero { min-height: auto; padding: 34px 18px 42px; }
+      .hero-text h1 { font-size: clamp(2.35rem, 8vw, 3.2rem); line-height: 1.08; }
+      .badge { font-size: 0.95rem; padding: 8px 18px; }
+      .price-box { padding: 22px 18px; margin: 20px 0; }
+      .price-box .price { font-size: 2.7rem; }
+      .limited { font-size: 1rem; padding: 10px 22px; }
+      .benefit-item { font-size: 0.98rem; gap: 12px; }
     }
   </style>
 
@@ -344,11 +354,14 @@
   </script>
 </head>
 <body>
-<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><filter id="nr-logo-bg-removal" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.9252 1.4304 -1.3556 0 -1.3"/></filter></svg>
+  <header class="brand-header">
+    <a class="brand-lockup" href="/" aria-label="NR Planejados - página inicial">
+      <img class="brand-logo" src="assets/nr-planejados-logo.webp" alt="Logo NR Planejados" width="320" height="320" fetchpriority="high">
+    </a>
+  </header>
   <section class="hero">
     <div class="hero-content">
       <div class="hero-text">
-        <a class="brand-lockup" href="/" aria-label="NR Planejados - página inicial"><img class="brand-logo" src="assets/nr-planejados-logo.webp" alt="Logo NR Planejados" width="320" height="320" fetchpriority="high"></a>
         <div class="badge">Projeto Visual 3D</div>
         <h1>Seu móvel planejado começa com um <span>projeto bem feito</span></h1>
         <p style="font-size:1.15rem; margin:15px 0 20px; color:#ddd;">Projetos 3D personalizados com Regina Nestor, projetista com 14 anos de experiência. Para sua casa, apartamento ou marcenaria. Entregamos o projeto visual e técnico — não realizamos fabricação.</p>
