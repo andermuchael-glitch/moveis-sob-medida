@@ -43,10 +43,8 @@
                   url('assets/ambiente-moveis.svg') center/cover no-repeat;
       padding: 40px 20px;
     }
-    .brand-lockup { display: inline-flex; align-items: center; gap: 13px; margin-bottom: 28px; text-decoration: none; color: #fff; }
-    .brand-mark { width: 52px; height: 52px; display: grid; place-items: center; border: 2px solid var(--gold); border-radius: 14px; color: var(--gold-light); font-weight: 800; font-size: 1.45rem; letter-spacing: -2px; background: rgba(15,15,15,0.75); box-shadow: 0 8px 25px rgba(0,0,0,0.25); }
-    .brand-name { display: block; font-size: 1.18rem; font-weight: 800; letter-spacing: 2px; line-height: 1.2; }
-    .brand-caption { display: block; font-size: 0.72rem; color: #d4d4d4; letter-spacing: 1.5px; margin-top: 4px; text-transform: uppercase; }
+    .brand-lockup { display: inline-flex; align-items: center; justify-content: center; margin-bottom: 28px; text-decoration: none; }
+    .brand-logo { display: block; width: min(250px, 62vw); height: auto; max-height: 250px; object-fit: contain; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.35)); }
     .hero-content {
       max-width: 1000px;
       margin: 0 auto;
@@ -333,7 +331,7 @@
   <section class="hero">
     <div class="hero-content">
       <div class="hero-text">
-        <a class="brand-lockup" href="/" aria-label="NR Planejados - página inicial"><span class="brand-mark">NR</span><span><span class="brand-name">NR PLANEJADOS</span><span class="brand-caption">Projetos de móveis 3D</span></span></a>
+        <a class="brand-lockup" href="/" aria-label="NR Planejados - página inicial"><img class="brand-logo" src="assets/nr-planejados-logo.webp" alt="Logo NR Planejados" width="320" height="320" fetchpriority="high"></a>
         <div class="badge">Projeto Visual 3D</div>
         <h1>Seu móvel planejado começa com um <span>projeto bem feito</span></h1>
         <p style="font-size:1.15rem; margin:15px 0 20px; color:#ddd;">Projetos 3D personalizados com Regina Nestor, projetista com 14 anos de experiência. Para sua casa, apartamento ou marcenaria. Entregamos o projeto visual e técnico — não realizamos fabricação.</p>
