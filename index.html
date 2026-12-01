@@ -35,6 +35,7 @@
     }
     .hero {
       position: relative;
+      isolation: isolate;
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -43,8 +44,21 @@
                   url('assets/ambiente-moveis.svg') center/cover no-repeat;
       padding: 40px 20px;
     }
-    .brand-lockup { display: inline-flex; align-items: center; justify-content: center; margin-bottom: 24px; text-decoration: none; }
-    .brand-logo { display: block; width: min(210px, 54vw); height: auto; max-height: 210px; object-fit: contain; mix-blend-mode: normal; filter: url(#nr-logo-bg-removal) drop-shadow(0 6px 18px rgba(0,0,0,0.16)); }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 440px;
+      background: #080808;
+      border-bottom: 1px solid rgba(212,175,55,0.42);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.22);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .brand-lockup { display: flex; width: 100%; align-items: center; justify-content: center; margin-bottom: 24px; text-decoration: none; }
+    .brand-logo { display: block; width: min(205px, 52vw); height: auto; max-height: 205px; object-fit: contain; mix-blend-mode: normal; filter: url(#nr-logo-bg-removal) drop-shadow(0 6px 18px rgba(0,0,0,0.16)); }
     .hero-content {
       max-width: 1000px;
       margin: 0 auto;
@@ -305,7 +319,9 @@
     }
     @media (max-width: 900px) {
       .hero-content { grid-template-columns: 1fr; gap: 40px; }
-      .hero { min-height: auto; padding-top: 80px; }
+      .hero { min-height: auto; padding-top: 58px; }
+      .hero::before { height: 455px; }
+      .brand-logo { width: min(190px, 50vw); max-height: 190px; }
       .price-box .price { font-size: 3rem; }
     }
   </style>
