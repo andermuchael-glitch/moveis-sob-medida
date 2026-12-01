@@ -35,19 +35,18 @@
       line-height: 1.6;
     }
     .brand-lockup {
-      display: flex;
-      width: min(300px, calc(100vw - 56px));
+      display: block;
+      width: min(220px, 40vw);
       aspect-ratio: 1 / 1;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 24px;
+      margin: 0 0 24px;
       padding: 0;
-      background: #050505;
-      border: 1px solid #d4af37;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      overflow: visible;
+      box-shadow: none;
       text-decoration: none;
+      justify-self: start;
     }
     .brand-logo {
       display: block;
@@ -55,7 +54,7 @@
       height: 100%;
       max-height: none;
       object-fit: contain;
-      background: #050505;
+      background: transparent;
       filter: none;
       mix-blend-mode: normal;
       transform: none;
@@ -335,7 +334,7 @@
     }
     @media (max-width: 900px) {
       .hero-content { grid-template-columns: 1fr; gap: 18px; }
-      .brand-lockup { width: min(260px, calc(100vw - 56px)); margin-bottom: 22px; border-radius: 20px; }
+      .brand-lockup { width: min(150px, 38vw); margin: 0 0 18px; }
       .hero { min-height: auto; padding: 28px 16px 36px; }
       .hero-content { gap: 16px; }
       .hero-text { min-width: 0; width: 100%; }
@@ -372,7 +371,7 @@
   <section class="hero">
     <div class="hero-content">
       <a class="brand-lockup" href="/" aria-label="NR Planejados - página inicial">
-        <img class="brand-logo" src="assets/nr-planejados-logo.webp?v=2" alt="Logo NR Planejados" width="320" height="320" fetchpriority="high">
+        <img class="brand-logo" src="assets/nr-planejados-logo.webp?v=3" alt="Logo NR Planejados" width="320" height="320" fetchpriority="high">
       </a>
       <div class="hero-text">
         <div class="badge">Projeto Visual 3D</div>
